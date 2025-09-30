@@ -1,0 +1,125 @@
+@use "../../../variables" as *;
+
+.chat-content-area {
+  background-color: var(--backgroundPrimary);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  scroll-behavior: smooth;
+  transition: background-color $transition-normal;
+
+  // Custom scrollbar
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--scrollbarTrack);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbarThumb);
+    border-radius: 4px;
+    
+    &:hover {
+      background: var(--borderSecondary);
+    }
+  }
+}
+
+.messageContainer {
+  width: 100%;
+}
+
+.messageContent {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: $spacing-md;
+  max-width: 100%;
+
+  .messageIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    box-shadow: $shadow-sm;
+    background-color: var(--backgroundSecondary);
+    padding: 4px;
+  }
+
+  p {
+    margin: 0;
+    line-height: $baseLineHeight;
+    color: var(--fontPrimaryColor);
+  }
+}
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm 0;
+
+  .loading-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background-color: var(--primaryColor);
+    opacity: 0;
+    animation: loadingBounce 1.4s infinite ease-in-out both;
+
+    &.dot1 {
+      animation-delay: -0.32s;
+    }
+
+    &.dot2 {
+      animation-delay: -0.16s;
+    }
+
+    &.dot3 {
+      animation-delay: 0s;
+    }
+  }
+}
+
+@keyframes loadingBounce {
+  0%, 80%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Empty state message
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--fontSecondaryColor);
+  padding: $spacing-2xl;
+  gap: $spacing-md;
+}

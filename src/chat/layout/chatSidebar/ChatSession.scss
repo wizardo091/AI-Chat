@@ -1,0 +1,114 @@
+@use "../../../variables" as *;
+
+.chatSession {
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 6px 0;
+  background: transparent;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: var(--fontPrimaryColor);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  
+  &:hover {
+    background: var(--backgroundHover);
+    border-color: var(--borderPrimary);
+    transform: translateX(2px);
+  }
+  
+  &:active {
+    transform: translateX(0);
+  }
+}
+
+.chatSessionSelected {
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 6px 0;
+  border-radius: 10px;
+  color: var(--fontPrimaryColor);
+  background: var(--backgroundTertiary);
+  border: 1px solid var(--primaryColor);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  transition: all $transition-fast;
+  box-shadow: 0 0 0 1px rgba(0, 180, 216, 0.1);
+  font-weight: $fontWeightMedium;
+  
+  &:hover {
+    background: var(--backgroundActive);
+    border-color: var(--primaryColor);
+    transform: translateX(2px);
+    box-shadow: 0 0 0 1px rgba(0, 180, 216, 0.15);
+  }
+  
+  &:active {
+    transform: translateX(0);
+  }
+}
+
+.editInput {
+  margin-right: 8px;
+  font-family: $fontFamily;
+  background: var(--backgroundTertiary);
+  flex: 1;
+  border: 1px solid var(--borderPrimary);
+  border-radius: 6px;
+  outline: none;
+  line-height: 22px;
+  padding: 6px 10px;
+  color: var(--fontPrimaryColor) !important;
+  font-size: 13px;
+  transition: all $transition-normal;
+  
+  &:focus {
+    border-color: var(--primaryColor);
+    background: var(--backgroundSecondary);
+    box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.1);
+  }
+  
+  &:hover {
+    border-color: var(--borderSecondary);
+    background: var(--backgroundSecondary);
+  }
+  
+  &::placeholder {
+    color: var(--fontTertiaryColor);
+  }
+}
+
+.messageContainer {
+  width: auto;
+  text-align: left;
+
+  .messageContent {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 12px;
+
+    .messageIcon {
+      height: 35px;
+      width: 35px;
+      border-radius: 50%;
+      border: 1px solid var(--borderPrimary);
+      transition: all $transition-fast;
+      
+      &:hover {
+        border-color: var(--primaryColor);
+        box-shadow: $shadow-sm;
+      }
+    }
+
+    p {
+      margin: 0px;
+      padding-top: 5px;
+    }
+  }
+}

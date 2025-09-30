@@ -1,0 +1,10 @@
+@use "../../variables.scss" as *;
+.copyBtn {
+    border: 1px solid #ddd;
+    padding: 5px 10px;
+    font-size: 14px;
+    margin: 2px;
+    background: transparent;
+    border-radius: 5px;
+    color: white;
+}

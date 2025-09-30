@@ -1,0 +1,163 @@
+@use "../../../../../variables" as *;
+
+.assistantContainer,
+.assistantContainer_fullPage {
+  background-color: var(--messageAssistantBg) !important;
+  padding: $spacing-xl 10% !important;
+  margin: 0;
+  border: none;
+
+  .messageContent {
+    display: flex;
+    gap: $spacing-md;
+    align-items: flex-start;
+    max-width: 100%;
+
+    .messageIcon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    .messageText {
+      flex: 1;
+      color: var(--fontPrimaryColor);
+      font-size: 15px;
+      line-height: 1.7;
+      word-wrap: break-word;
+      min-width: 0;
+
+      p {
+        margin: 0 0 $spacing-md 0;
+        color: var(--fontPrimaryColor);
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: var(--fontPrimaryColor);
+        margin: $spacing-lg 0 $spacing-md 0;
+        font-weight: $fontWeightSemiBold;
+
+        &:first-child {
+          margin-top: 0;
+        }
+      }
+
+      code {
+        background-color: var(--backgroundSecondary);
+        color: var(--primaryColor);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+        font-family: 'Courier New', monospace;
+      }
+
+      pre {
+        background-color: var(--backgroundSecondary);
+        border: 1px solid var(--borderPrimary);
+        border-radius: $borderRadiusSmall;
+        padding: $spacing-md;
+        overflow-x: auto;
+        margin: $spacing-md 0;
+
+        code {
+          background-color: transparent;
+          padding: 0;
+          color: var(--fontPrimaryColor);
+        }
+      }
+
+      ul, ol {
+        margin: $spacing-md 0;
+        padding-left: $spacing-xl;
+        color: var(--fontPrimaryColor);
+
+        li {
+          margin: $spacing-xs 0;
+          color: var(--fontPrimaryColor);
+        }
+      }
+
+      a {
+        color: var(--primaryColor);
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      blockquote {
+        border-left: 3px solid var(--primaryColor);
+        padding-left: $spacing-md;
+        margin: $spacing-md 0;
+        color: var(--fontSecondaryColor);
+      }
+
+      strong {
+        font-weight: $fontWeightSemiBold;
+        color: var(--fontPrimaryColor);
+      }
+    }
+  }
+}
+
+.assistantContainer_fullPage {
+  padding: $spacing-xl;
+
+  @media (max-width: 1024px) {
+    padding: $spacing-xl;
+  }
+
+  @media (max-width: 768px) {
+    padding: $spacing-xl;
+  }
+}
+
+.downloadInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: var(--backgroundSecondary);
+  border: 1px solid var(--borderPrimary);
+  border-radius: $borderRadiusSmall;
+
+  img {
+    width: 250px;
+    height: 300px;
+    border-radius: $borderRadiusSmall;
+    object-fit: cover;
+  }
+
+  div {
+    .fileName {
+      text-decoration: none;
+      color: var(--fontPrimaryColor);
+      font-size: $fontSizeMedium;
+      font-weight: $fontWeightMedium;
+      padding: 0;
+      margin: 0 0 $spacing-xs 0;
+    }
+
+    .fileIcon {
+      font-size: $fontSizeSmall;
+      color: var(--fontSecondaryColor);
+      padding: 0;
+      margin: 0;
+    }
+  }
+}
+
+.downloadIcon {
+  margin-right: $spacing-sm;
+  color: var(--primaryColor);
+}

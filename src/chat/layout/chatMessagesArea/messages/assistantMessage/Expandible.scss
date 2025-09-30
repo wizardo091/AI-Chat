@@ -1,0 +1,214 @@
+@use "../../../../../variables" as *;
+
+.card-head {
+  background-color: var(--backgroundSecondary);
+  color: var(--fontSecondaryColor);
+  display: flex;
+  justify-content: space-between;
+
+  border: 1px solid gainsboro;
+  border-radius: $cardBorderRadius;
+  padding: 5px;
+}
+
+.card-head-activate {
+  background-color: var(--backgroundSecondary);
+  color: var(--fontSecondaryColor);
+  display: flex;
+  justify-content: space-between;
+
+  border: 2px solid green;
+  opacity: 0.6;
+  // box-shadow: rgba(233, 106, 117, 0.16) 0px 0px 0px 3px;
+  border-radius: $cardBorderRadius;
+  padding: 5px;
+}
+
+.active {
+  background-color: var(--secondaybackgroundActive);
+}
+
+.inactive {
+  background-color: var(--secondaybackgroundInactive);
+}
+
+.card-content {
+  background-color: var(--backgroundTertiary);
+  margin-top: 10px !important;
+  display: none;
+  // border: 1px solid gainsboro;
+  padding: 10px;
+  border-radius: $cardBorderRadius;
+  margin-top: 3px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chatBtnActive {
+  border: 1px solid var(--secondaybackgroundActive);
+  padding: 8px 12px;
+  margin: 10px 15px;
+  background: var(--backgroundSecondary);
+  border-radius: 5px;
+  color: var(--fontColorPrimary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.flexGridCenter {
+  display: flex;
+  // justify-content: space-between;
+  align-items: center;
+  margin: 0px 1em;
+  button {
+    margin: 5px;
+    margin-left: auto;
+  }
+}
+
+.expandIcon {
+  height: 30px;
+  width: 30px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+  color: var(--fontColorPrimary);
+}
+
+/* Loading spinner animation */
+.loading-spinner {
+  animation: spin 1.5s linear infinite;
+  color: #4285f4;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Tool call specific styles */
+.tool-arguments, 
+.tool-result,
+.tool-thinking,
+.tool-call-content {
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.tool-section-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: var(--fontColorPrimary);
+}
+
+.tool-arguments-content {
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+.tool-thinking-content {
+  background-color: rgba(0, 0, 0, 0.03);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  font-style: italic;
+  color: #666;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  border-left: 3px solid #ccc;
+}
+
+.tool-call-content {
+  padding: 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  position: relative;
+  
+  header {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  result {
+    color: #666;
+    font-style: italic;
+  }
+}
+
+/* Loading dots animation */
+.loading-dots-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.loading-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background-color: #4285f4;
+  display: inline-block;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot1 {
+  animation-delay: -0.32s;
+}
+
+.dot2 {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { 
+    transform: scale(0);
+  } 
+  40% { 
+    transform: scale(1.0);
+  }
+}
+
+.tool-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copy-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--fontColorPrimary);
+  opacity: 0.6;
+  position: relative;
+  
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.copied-text {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  margin-right: 5px;
+}

@@ -1,0 +1,20 @@
+@use "../../../../../variables" as *;
+
+.completedContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.voteIcon {
+  color: var(--fontColorPrimary);
+  width: 20px;
+  height: 20px;
+}
+
+.clicked {
+  background: var(--primaryColor) !important;
+  color: var(--fontColorWhite) !important;
+}

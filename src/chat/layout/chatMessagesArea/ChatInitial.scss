@@ -1,0 +1,235 @@
+@use "../../../variables" as *;
+
+.chatInitial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: $spacing-2xl;
+  background-color: var(--backgroundPrimary);
+
+  .chatLogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xl;
+    margin-bottom: $spacing-2xl;
+
+    img {
+      width: 64px !important;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: $shadow-lg;
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    h2 {
+      font-size: $fontSizeXLarge;
+      font-weight: $fontWeightSemiBold;
+      color: var(--fontPrimaryColor);
+      margin: 0;
+      text-align: center;
+    }
+  }
+
+  .chatExample {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+
+    .chatExampleCard,
+    .chatExampleCard_fullPage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      > div {
+        background-color: var(--cardBackground);
+        border: 1px solid var(--borderPrimary);
+        border-radius: $borderRadius;
+        padding: $spacing-lg;
+        cursor: pointer;
+        transition: all $transition-normal;
+        position: relative;
+        overflow: hidden;
+        animation: cardFadeIn 0.4s ease-out backwards;
+
+        &:nth-child(1) { animation-delay: 0ms; }
+        &:nth-child(2) { animation-delay: 100ms; }
+        &:nth-child(3) { animation-delay: 200ms; }
+        &:nth-child(4) { animation-delay: 300ms; }
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: var(--primaryColor);
+          opacity: 0;
+          transition: opacity $transition-normal;
+          z-index: 0;
+        }
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: $shadow-lg;
+          border-color: var(--primaryColor);
+
+          &::before {
+            opacity: 0.05;
+          }
+
+          .send-icon {
+            opacity: 1;
+            transform: translateX(0);
+          }
+
+          .first {
+            color: var(--primaryColor);
+          }
+        }
+
+        &:active {
+          transform: translateY(-2px);
+        }
+
+        .first {
+          font-size: $fontSizeMedium;
+          font-weight: $fontWeightSemiBold;
+          color: var(--fontPrimaryColor);
+          margin: 0 0 $spacing-xs 0;
+          padding: 0;
+          text-align: left;
+          transition: color $transition-fast;
+          position: relative;
+          z-index: 1;
+        }
+
+        .second {
+          font-size: $fontSizeSmall;
+          color: var(--fontSecondaryColor);
+          margin: 0;
+          padding: 0;
+          text-align: left;
+          line-height: 1.4;
+          position: relative;
+          z-index: 1;
+        }
+
+        .send-icon {
+          position: absolute;
+          right: $spacing-lg;
+          bottom: $spacing-lg;
+          color: var(--primaryColor);
+          opacity: 0;
+          transform: translateX(-8px);
+          transition: all $transition-normal;
+          z-index: 1;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    .chatExampleCard {
+      > div {
+        margin: 0;
+      }
+    }
+
+    .chatExampleCard_fullPage {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-md;
+
+      > div {
+        margin: 0;
+      }
+    }
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.assistantContainer {
+  background-color: var(--backgroundPrimary) !important;
+  padding: $spacing-lg;
+  margin: 0;
+}
+
+.downloadInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+  
+  img {
+    width: 250px;
+    height: 300px;
+    border-radius: $borderRadiusSmall;
+    object-fit: cover;
+  }
+  
+  div {
+    .fileName {
+      text-decoration: none;
+      color: var(--fontPrimaryColor);
+      font-size: $fontSizeMedium;
+      font-weight: $fontWeightMedium;
+      padding: 0 !important;
+      margin: 0;
+    }
+    
+    .fileIcon {
+      font-size: $fontSizeSmall;
+      color: var(--fontSecondaryColor);
+      padding: 0 !important;
+      margin: 0;
+    }
+  }
+}
+
+.downloadIcon {
+  margin-right: $spacing-sm;
+  color: var(--primaryColor);
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .chatInitial {
+    padding: $spacing-lg;
+
+    .chatExample {
+      .chatExampleCard,
+      .chatExampleCard_fullPage {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}

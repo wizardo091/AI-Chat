@@ -1,0 +1,45 @@
+@use "../../../variables" as *;
+
+.newChat {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borderPrimary);
+  background: var(--backgroundPrimary);
+  color: var(--fontPrimaryColor);
+  padding: $spacing-md $spacing-xl;
+  transition: all $transition-normal;
+
+  .chatList,
+  .chatCreate {
+    cursor: pointer;
+    padding: $spacing-sm;
+    border-radius: $borderRadiusSmall;
+    transition: all $transition-fast;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    
+    &:hover {
+      background-color: var(--backgroundHover);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      background-color: var(--backgroundActive);
+      transform: translateY(0);
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      color: var(--fontSecondaryColor);
+      transition: color $transition-fast;
+    }
+
+    &:hover svg {
+      color: var(--primaryColor);
+    }
+  }
+}

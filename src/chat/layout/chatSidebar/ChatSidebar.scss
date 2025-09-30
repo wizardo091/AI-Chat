@@ -1,0 +1,230 @@
+@use "../../../variables" as *;
+
+.chatSidebar,
+.chatSidebar_fullPage {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--sidebarBackground);
+  color: var(--fontPrimaryColor) !important;
+  font-family: $fontFamily;
+  font-size: $fontSizeBase;
+  font-weight: $fontWeightMedium;
+  line-height: $baseLineHeight;
+  border-right: 1px solid var(--borderPrimary);
+  transition: all $transition-normal;
+
+  * {
+    color: var(--fontPrimaryColor);
+  }
+
+  h3, h2, h1, p, span, div {
+    color: var(--fontPrimaryColor) !important;
+  }
+}
+
+.chatSidebar {
+  position: fixed;
+  left: 0;
+  width: 50%;
+  max-width: 400px;
+  height: calc(100vh - 75px);
+  bottom: 10px;
+  margin-top: 65px;
+  box-shadow: $shadow-lg;
+  border-radius: 0 0 0 $borderRadius;
+  z-index: 999;
+  animation: slideInLeft $transition-normal;
+}
+
+.chatSidebar_fullPage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  box-shadow: $shadow-md;
+
+  @media (max-width: 1024px) {
+    width: 50%;
+    max-width: 400px;
+    height: calc(100vh - 75px);
+    bottom: 10px;
+    top: auto;
+    margin-top: 65px;
+    box-shadow: $shadow-lg;
+    border-radius: 0 0 0 $borderRadius;
+    z-index: 999;
+  }
+}
+
+.workers,
+.workersTeamsSection {
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  border-bottom: 1px solid var(--borderPrimary);
+  background-color: var(--backgroundSecondary);
+  flex-shrink: 0;
+}
+
+.workersTeamsSection {
+  max-height: 35%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--scrollbarTrack);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--scrollbarThumb);
+    border-radius: 3px;
+
+    &:hover {
+      background: var(--borderSecondary);
+    }
+  }
+}
+
+.worker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-md;
+  width: 100%;
+  
+  .upload-icon {
+    background-color: var(--backgroundTertiary);
+    border: 1px solid var(--borderPrimary);
+    border-radius: $borderRadiusSmall;
+    padding: $spacing-sm;
+    transition: all $transition-fast;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: var(--backgroundHover);
+      border-color: var(--borderSecondary);
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.workerHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex: 1;
+  min-width: 0;
+  
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--borderPrimary);
+    box-shadow: $shadow-sm;
+    transition: all $transition-fast;
+    flex-shrink: 0;
+    
+    &:hover {
+      border-color: var(--primaryColor);
+      transform: scale(1.05);
+    }
+  }
+
+  .worker-name {
+    font-weight: $fontWeightMedium;
+    color: var(--fontPrimaryColor);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.chatHistoryContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+
+  h3 {
+    margin: 0;
+    padding: $spacing-lg $spacing-lg $spacing-sm;
+    font-size: $fontSizeSmall;
+    font-weight: $fontWeightSemiBold;
+    color: var(--fontSecondaryColor);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  
+  .chatHistoryList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 $spacing-md $spacing-md;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+    
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: var(--scrollbarTrack);
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbarThumb);
+      border-radius: 3px;
+      
+      &:hover {
+        background: var(--borderSecondary);
+      }
+    }
+  }
+}
+
+.sidebarHeader {
+  padding: $spacing-lg;
+  border-bottom: 1px solid var(--borderPrimary);
+  flex-shrink: 0;
+  background-color: var(--backgroundPrimary);
+}
+
+.sidebarContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.chatBarFooter {
+  padding: $spacing-lg;
+  border-top: 1px solid var(--borderPrimary);
+  background-color: var(--backgroundSecondary);
+  flex-shrink: 0;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

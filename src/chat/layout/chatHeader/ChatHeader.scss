@@ -1,0 +1,194 @@
+@use "../../../variables.scss" as *;
+
+$avatar-size: 32px;
+$status-dot-size: 8px;
+
+.chat-header {
+  cursor: grab !important;
+  background-color: var(--headerBackground);
+  color: var(--fontPrimaryColor);
+  padding: $spacing-lg $spacing-xl;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borderPrimary);
+  backdrop-filter: blur(10px);
+  transition: all $transition-normal;
+
+  &:active {
+    cursor: grabbing !important;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: $spacing-md;
+    flex: 1;
+
+    h2 {
+      font-weight: $fontWeightSemiBold;
+      font-size: $fontSizeMedium;
+      margin: 0;
+      color: var(--primaryColor);
+      letter-spacing: -0.01em;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+
+    img {
+      height: $fontSizeLarge;
+      transition: transform $transition-fast;
+      cursor: pointer;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+
+    .flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: $spacing-sm;
+      border-radius: $borderRadiusSmall;
+      transition: background-color $transition-fast;
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--backgroundHover);
+      }
+
+      &:active {
+        background-color: var(--backgroundActive);
+      }
+    }
+  }
+}
+
+.logo-avatar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $avatar-size;
+  height: $avatar-size;
+  
+  .avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform $transition-normal;
+  }
+  
+  .status-indicator {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--headerBackground);
+    transition: all $transition-normal;
+  }
+  
+  &.connected {
+    .status-indicator {
+      background-color: var(--connectedColor);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  }
+  
+  &.disconnected {
+    .status-indicator {
+      background-color: var(--disconnectedColor);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+    }
+  }
+
+  &:hover .avatar-image {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--backgroundTertiary);
+  transition: all $transition-normal;
+  border-radius: 24px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    background-color: var(--backgroundActive);
+  }
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--fontColorWhite);
+  transition: all $transition-normal;
+  border-radius: 50%;
+  box-shadow: $shadow-sm;
+}
+
+input:checked + .slider {
+  background-color: var(--primaryColor);
+
+  &:hover {
+    background-color: var(--primaryHover);
+  }
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
+}
+
+.contrast-text {
+  color: var(--fontPrimaryColor);
+}

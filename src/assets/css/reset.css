@@ -1,0 +1,218 @@
+.resetCSS,
+.resetCSS html,
+.resetCSS body,
+.resetCSS div,
+.resetCSS span,
+.resetCSS applet,
+.resetCSS object,
+.resetCSS iframe,
+.resetCSS h1,
+.resetCSS h2,
+.resetCSS h3,
+.resetCSS h4,
+.resetCSS h5,
+.resetCSS h6,
+.resetCSS p,
+.resetCSS blockquote,
+.resetCSS pre,
+.resetCSS a,
+.resetCSS abbr,
+.resetCSS acronym,
+.resetCSS address,
+.resetCSS big,
+.resetCSS cite,
+.resetCSS code,
+.resetCSS del,
+.resetCSS dfn,
+.resetCSS em,
+.resetCSS img,
+.resetCSS ins,
+.resetCSS kbd,
+.resetCSS q,
+.resetCSS s,
+.resetCSS samp,
+.resetCSS small,
+.resetCSS strike,
+.resetCSS strong,
+.resetCSS sub,
+.resetCSS sup,
+.resetCSS tt,
+.resetCSS var,
+.resetCSS b,
+.resetCSS u,
+.resetCSS i,
+.resetCSS center,
+.resetCSS dl,
+.resetCSS dt,
+.resetCSS dd,
+.resetCSS ol,
+.resetCSS ul,
+.resetCSS li,
+.resetCSS fieldset,
+.resetCSS form,
+.resetCSS label,
+.resetCSS legend,
+.resetCSS table,
+.resetCSS caption,
+.resetCSS tbody,
+.resetCSS tfoot,
+.resetCSS thead,
+.resetCSS tr,
+.resetCSS th,
+.resetCSS td,
+.resetCSS article,
+.resetCSS aside,
+.resetCSS canvas,
+.resetCSS details,
+.resetCSS embed,
+.resetCSS figure,
+.resetCSS figcaption,
+.resetCSS footer,
+.resetCSS header,
+.resetCSS hgroup,
+.resetCSS menu,
+.resetCSS nav,
+.resetCSS output,
+.resetCSS ruby,
+.resetCSS section,
+.resetCSS summary,
+.resetCSS time,
+.resetCSS mark,
+.resetCSS audio,
+.resetCSS video {
+  margin: 0px !important;
+  padding: 0px !important;
+  border: 0px   !important;
+  font-size: 100% !important;
+  font: inherit !important;
+  vertical-align: baseline !important;
+}
+
+.resetCSS article,
+.resetCSS aside,
+.resetCSS details,
+.resetCSS figcaption,
+.resetCSS figure,
+.resetCSS footer,
+.resetCSS header,
+.resetCSS hgroup,
+.resetCSS menu,
+.resetCSS nav,
+.resetCSS section,
+.resetCSS main {
+  display: block;
+}
+
+.resetCSS ol,
+.resetCSS ul {
+  list-style: none;
+}
+
+.resetCSS blockquote,
+.resetCSS q {
+  quotes: none;
+}
+
+.resetCSS blockquote:before,
+.resetCSS blockquote:after,
+.resetCSS q:before,
+.resetCSS q:after {
+  content: '';
+  content: none;
+}
+
+.resetCSS table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.resetCSS a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.resetCSS h1,
+.resetCSS h2,
+.resetCSS h3,
+.resetCSS h4,
+.resetCSS h5,
+.resetCSS h6 {
+  font-weight: normal;
+}
+
+.resetCSS img {
+  max-width: 100%;
+  height: auto;
+  border-style: none;
+}
+
+.resetCSS input,
+.resetCSS button,
+.resetCSS textarea,
+.resetCSS select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  color: inherit;
+  display: inline-block;
+}
+
+.resetCSS button,
+.resetCSS input[type="button"],
+.resetCSS input[type="reset"],
+.resetCSS input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+
+.resetCSS input[type="text"],
+.resetCSS input[type="password"],
+.resetCSS input[type="email"],
+.resetCSS input[type="url"],
+.resetCSS input[type="date"],
+.resetCSS input[type="month"],
+.resetCSS input[type="time"],
+.resetCSS input[type="datetime"],
+.resetCSS input[type="datetime-local"],
+.resetCSS input[type="number"],
+.resetCSS input[type="search"],
+.resetCSS input[type="tel"],
+.resetCSS textarea {
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+  padding: 6px 12px;
+  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+
+.resetCSS textarea {
+  resize: vertical;
+}
+
+.resetCSS fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em;
+}
+
+.resetCSS legend {
+  display: block;
+  padding: 0;
+  white-space: normal;
+}
+
+.resetCSS progress {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.resetCSS summary {
+  display: list-item;
+  cursor: pointer;
+}
+
+.resetCSS body {
+  line-height: 1;
+}

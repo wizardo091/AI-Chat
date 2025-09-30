@@ -1,0 +1,204 @@
+@use "../../../variables" as *;
+
+.chat-input-section,
+.chat-input-section_fullPage {
+  background-color: var(--backgroundPrimary);
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  border-top: 1px solid var(--borderPrimary);
+  transition: all $transition-normal;
+
+  .input-area {
+    background-color: var(--backgroundSecondary);
+    border: 2px solid var(--borderPrimary);
+    border-radius: $borderRadius;
+    display: flex;
+    align-items: flex-end;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    transition: all $transition-normal;
+    position: relative;
+
+    &:focus-within {
+      border-color: var(--primaryColor);
+      box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
+      background-color: var(--backgroundPrimary);
+    }
+
+    input[type="text"],
+    textarea[type="text"] {
+      font-family: $fontFamily;
+      font-size: $fontSizeBase;
+      background-color: transparent;
+      flex: 1;
+      border: none;
+      outline: none;
+      line-height: 1.5;
+      padding: $spacing-sm;
+      color: var(--fontPrimaryColor);
+      resize: none;
+      min-height: 24px;
+      max-height: 120px;
+      
+      &::placeholder {
+        color: var(--fontTertiaryColor);
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    textarea {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--scrollbarTrack);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--scrollbarThumb);
+        border-radius: 3px;
+      }
+    }
+
+    .upload-icon-label,
+    .send-icon-label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: $borderRadiusSmall;
+      transition: all $transition-fast;
+      color: var(--fontSecondaryColor);
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background-color: var(--backgroundHover);
+        color: var(--fontPrimaryColor);
+      }
+
+      &:active {
+        background-color: var(--backgroundActive);
+        transform: scale(0.95);
+      }
+
+      img {
+        height: 18px;
+        width: 18px;
+        object-fit: contain;
+      }
+    }
+
+    .send-icon-label {
+      color: var(--primaryColor);
+
+      &:hover {
+        background-color: var(--primaryColor);
+        color: var(--fontColorWhite);
+      }
+
+      &:active {
+        background-color: var(--primaryActive);
+      }
+    }
+
+    #redo {
+      color: var(--fontTertiaryColor);
+      
+      &:hover {
+        color: var(--fontPrimaryColor);
+      }
+    }
+  }
+
+  #fileInfo {
+    font-size: $fontSizeSmall;
+    padding: 0 $spacing-md;
+    color: var(--fontSecondaryColor);
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    animation: slideIn $transition-normal;
+  }
+
+  button {
+    background-color: var(--primaryColor);
+    color: var(--fontColorWhite);
+    border: none;
+    border-radius: $borderRadiusSmall;
+    padding: $spacing-md $spacing-lg;
+    cursor: pointer;
+    font-size: $fontSizeBase;
+    font-weight: $fontWeightMedium;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: $spacing-sm;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: var(--primaryHover);
+      transform: translateY(-1px);
+      box-shadow: $shadow-md;
+    }
+
+    &:active {
+      background-color: var(--primaryActive);
+      transform: translateY(0);
+      box-shadow: $shadow-sm;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+.chat-input-section_fullPage {
+  padding: $spacing-lg 10%;
+
+  @media (max-width: 1024px) {
+    padding: $spacing-lg $spacing-xl;
+  }
+
+  @media (max-width: 768px) {
+    padding: $spacing-lg;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-icon,
+.send-icon {
+  transition: all $transition-fast;
+}

@@ -1,0 +1,128 @@
+/* ============ Design Tokens ============= */
+
+$fontFamily: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$fontSizeXSmall: 12px;
+$fontSizeSmall: 13px;
+$fontSizeBase: 14px;
+$fontSizeMedium: 16px;
+$fontSizeLarge: 18px;
+$fontSizeXLarge: 20px;
+$baseLineHeight: 1.5;
+$fontWeightNormal: 400;
+$fontWeightMedium: 500;
+$fontWeightSemiBold: 600;
+$fontWeightBold: 700;
+
+$borderRadius: 16px;
+$borderRadiusSmall: 12px;
+$borderRadiusLarge: 20px;
+$primaryPadding: 16px;
+$cardBorderRadius: 12px;
+
+$chatWidth: 500px;
+$chatHeight: calc(100vh - 10%);
+
+// Spacing scale
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 24px;
+$spacing-2xl: 32px;
+
+// Shadows
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15), 0 10px 10px rgba(0, 0, 0, 0.04);
+
+// Transitions
+$transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+/* ============ Light Mode ============= */
+:root {
+  --fontPrimaryColor: #1f1f1f;
+  --fontSecondaryColor: #6b6b6b;
+  --fontTertiaryColor: #999999;
+  --fontColorWhite: #ffffff;
+  
+  --backgroundPrimary: #fafafa;
+  --backgroundSecondary: #ffffff;
+  --backgroundTertiary: #f5f5f5;
+  --backgroundHover: #f0f0f0;
+  --backgroundActive: #e8e8e8;
+  
+  --borderPrimary: #e0e0e0;
+  --borderSecondary: #d0d0d0;
+  
+  --headerBackground: #ffffff;
+  --sidebarBackground: #ffffff;
+  
+  --primaryColor: #00b4d8;
+  --primaryHover: #0096c7;
+  --primaryActive: #0077b6;
+  
+  --successColor: #10b981;
+  --warningColor: #f59e0b;
+  --errorColor: #ef4444;
+  --infoColor: #00b4d8;
+  
+  --connectedColor: #10b981;
+  --disconnectedColor: #ef4444;
+  
+  --overlayBackground: rgba(0, 0, 0, 0.5);
+  --cardBackground: #ffffff;
+  
+  --scrollbarThumb: #d0d0d0;
+  --scrollbarTrack: transparent;
+  
+  --messageUserBg: #f5f5f5;
+  --messageUserText: #1f1f1f;
+  --messageAssistantBg: #ffffff;
+  --messageAssistantText: #1f1f1f;
+}
+
+/* ============ Dark Mode ============= */
+[data-theme="dark"] {
+  --fontPrimaryColor: #f0f0f0;
+  --fontSecondaryColor: #a0a0a0;
+  --fontTertiaryColor: #707070;
+  --fontColorWhite: #ffffff;
+  
+  --backgroundPrimary: #0a0a0a;
+  --backgroundSecondary: #141414;
+  --backgroundTertiary: #1a1a1a;
+  --backgroundHover: #202020;
+  --backgroundActive: #282828;
+  
+  --borderPrimary: #2a2a2a;
+  --borderSecondary: #333333;
+  
+  --headerBackground: #0a0a0a;
+  --sidebarBackground: #141414;
+  
+  --primaryColor: #00b4d8;
+  --primaryHover: #00d4ff;
+  --primaryActive: #0096c7;
+  
+  --successColor: #10b981;
+  --warningColor: #f59e0b;
+  --errorColor: #ef4444;
+  --infoColor: #00b4d8;
+  
+  --connectedColor: #10b981;
+  --disconnectedColor: #ef4444;
+  
+  --overlayBackground: rgba(0, 0, 0, 0.8);
+  --cardBackground: #141414;
+  
+  --scrollbarThumb: #333333;
+  --scrollbarTrack: transparent;
+  
+  --messageUserBg: #2a2a2a;
+  --messageUserText: #f0f0f0;
+  --messageAssistantBg: #1a1a1a;
+  --messageAssistantText: #f0f0f0;
+}

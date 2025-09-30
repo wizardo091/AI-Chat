@@ -1,0 +1,357 @@
+@use "../variables" as *;
+
+.browseModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlayBackground);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  animation: fadeIn $transition-fast;
+  padding: $spacing-lg;
+
+  .browseModalContent {
+    background: var(--backgroundPrimary);
+    border: 1px solid var(--borderPrimary);
+    border-radius: $borderRadiusLarge;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: $shadow-xl;
+    animation: slideInScale $transition-normal;
+    display: flex;
+    flex-direction: column;
+
+    .browseModalHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: $spacing-xl $spacing-2xl;
+      border-bottom: 1px solid var(--borderPrimary) !important;
+      background-color: var(--backgroundPrimary);
+      flex-shrink: 0;
+
+      h2 {
+        font-size: $fontSizeLarge;
+        font-weight: $fontWeightSemiBold;
+        margin: 0;
+        color: var(--fontPrimaryColor) !important;
+      }
+
+      .closeModal {
+        cursor: pointer;
+        padding: $spacing-sm;
+        border-radius: $borderRadiusSmall;
+        transition: all $transition-fast;
+        color: var(--fontSecondaryColor) !important;
+        width: 20px;
+        height: 20px;
+
+        &:hover {
+          background: var(--backgroundHover);
+          color: var(--errorColor);
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    .browseModalBody {
+      padding: $spacing-2xl;
+      overflow-y: auto;
+      background-color: var(--backgroundPrimary);
+      flex: 1;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbarThumb) var(--scrollbarTrack);
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--scrollbarTrack);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--scrollbarThumb);
+        border-radius: 4px;
+
+        &:hover {
+          background: var(--borderSecondary);
+        }
+      }
+
+      .modalSection {
+        margin-bottom: $spacing-2xl;
+
+        &:last-of-type {
+          margin-bottom: $spacing-xl;
+        }
+
+        .modalSectionTitle {
+          color: var(--fontPrimaryColor) !important;
+          font-size: $fontSizeMedium;
+          font-weight: $fontWeightSemiBold;
+          margin: 0 0 $spacing-lg 0;
+          padding-bottom: $spacing-sm;
+          border-bottom: 2px solid var(--primaryColor) !important;
+          display: inline-block;
+        }
+      }
+
+      .modalDivider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--borderPrimary), transparent) !important;
+        margin: $spacing-2xl 0;
+      }
+
+      .workersGrid,
+      .teamsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: $spacing-lg;
+        margin-top: $spacing-lg;
+      }
+
+      .workerCard,
+      .teamCard {
+        background: var(--cardBackground);
+        border: 2px solid var(--borderPrimary);
+        border-radius: $borderRadius;
+        padding: $spacing-xl;
+        cursor: pointer;
+        transition: all $transition-normal;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 4px;
+          background: transparent;
+          transition: background $transition-normal;
+        }
+
+        &:hover {
+          border-color: var(--primaryColor);
+          box-shadow: $shadow-md;
+          transform: translateY(-4px);
+
+          &::before {
+            background: var(--primaryColor);
+          }
+        }
+
+        &:active {
+          transform: translateY(-2px);
+        }
+
+        &.selected {
+          background: var(--backgroundTertiary);
+          border-color: var(--primaryColor);
+          box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.15);
+
+          &::before {
+            background: var(--primaryColor);
+          }
+
+          .workerCardName,
+          .teamCardName {
+            color: var(--primaryColor) !important;
+          }
+        }
+
+        &.url-selected {
+          border-color: var(--warningColor);
+          box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+
+          &::before {
+            background: var(--warningColor);
+          }
+        }
+
+        .workerCardIcon,
+        .teamCardIcon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          width: 64px;
+          height: 64px;
+          margin: 0 auto;
+
+          .workerCardAvatar,
+          .teamCardAvatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid var(--borderPrimary);
+            background: var(--backgroundSecondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all $transition-normal;
+
+            img {
+              width: 100%;
+              height: 100%;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+
+            svg {
+              font-size: 28px;
+              color: var(--primaryColor);
+            }
+          }
+
+          .selectedBadge {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primaryColor);
+            color: var(--fontColorWhite);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--backgroundPrimary);
+            box-shadow: $shadow-sm;
+            animation: scaleIn $transition-fast;
+
+            svg {
+              font-size: 12px;
+              color: var(--fontColorWhite);
+            }
+          }
+        }
+
+        .workerCardContent,
+        .teamCardContent {
+          text-align: center;
+
+          .workerCardName,
+          .teamCardName {
+            color: var(--fontPrimaryColor) !important;
+            font-size: $fontSizeMedium;
+            font-weight: $fontWeightSemiBold;
+            margin: 0 0 $spacing-sm 0;
+            transition: color $transition-fast;
+          }
+
+          .workerCardDescription,
+          .teamCardDescription {
+            color: var(--fontSecondaryColor) !important;
+            font-size: $fontSizeSmall;
+            line-height: 1.5;
+            margin: 0;
+          }
+
+          .teamMembers {
+            color: var(--fontTertiaryColor) !important;
+            font-size: $fontSizeXSmall;
+            margin: $spacing-xs 0 0 0;
+            font-weight: $fontWeightMedium;
+          }
+        }
+      }
+
+      .mutualExclusivityNotice {
+        margin-top: $spacing-xl;
+        padding: $spacing-lg;
+        background: var(--backgroundSecondary);
+        border: 1px solid var(--borderPrimary);
+        border-left: 3px solid var(--primaryColor);
+        border-radius: $borderRadiusSmall;
+
+        p {
+          margin: 0;
+          color: var(--fontSecondaryColor) !important;
+          font-size: $fontSizeSmall;
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .browseModal {
+    padding: $spacing-md;
+
+    .browseModalContent {
+      max-height: 95vh;
+
+      .browseModalHeader {
+        padding: $spacing-lg;
+      }
+
+      .browseModalBody {
+        padding: $spacing-lg;
+
+        .workersGrid,
+        .teamsGrid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .browseModal {
+    .browseModalContent {
+      .browseModalBody {
+        .workersGrid,
+        .teamsGrid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    }
+  }
+}

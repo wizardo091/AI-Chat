@@ -1,0 +1,128 @@
+@use "../../variables.scss" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+.modal-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 420px;
+  max-width: 500px;
+  background-color: var(--backgroundPrimary);
+  border: 1px solid var(--borderPrimary);
+  border-radius: $borderRadius;
+  box-shadow: $shadow-xl;
+  animation: modalSlideIn $transition-normal;
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-xl;
+    border-bottom: 1px solid var(--borderPrimary);
+    background-color: var(--backgroundSecondary);
+
+    img {
+      flex-shrink: 0;
+    }
+
+    h2 {
+      color: var(--fontPrimaryColor);
+      margin: 0;
+      font-size: $fontSizeMedium;
+      font-weight: $fontWeightSemiBold;
+    }
+  }
+
+  .modal-body {
+    padding: $spacing-xl;
+    color: var(--fontSecondaryColor);
+    font-size: $fontSizeBase;
+    line-height: 1.6;
+
+    p {
+      margin: 0;
+      color: var(--fontSecondaryColor);
+    }
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: $spacing-md;
+    justify-content: flex-end;
+    padding: $spacing-lg $spacing-xl;
+    border-top: 1px solid var(--borderPrimary);
+    background-color: var(--backgroundSecondary);
+
+    .modal-btn {
+      padding: $spacing-sm $spacing-lg;
+      border-radius: $borderRadiusSmall;
+      font-size: $fontSizeBase;
+      font-weight: $fontWeightMedium;
+      cursor: pointer;
+      transition: all $transition-fast;
+      border: 1px solid transparent;
+      min-width: 80px;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      &.modal-btn-secondary {
+        background-color: var(--backgroundTertiary);
+        color: var(--fontPrimaryColor);
+        border-color: var(--borderPrimary);
+
+        &:hover {
+          background-color: var(--backgroundHover);
+          border-color: var(--borderSecondary);
+        }
+      }
+
+      &.modal-btn-primary {
+        background-color: var(--primaryColor);
+        color: var(--fontColorWhite);
+        border-color: var(--primaryColor);
+
+        &:hover {
+          background-color: var(--primaryHover);
+          border-color: var(--primaryHover);
+        }
+      }
+    }
+  }
+}
+
+// Legacy support
+.box {
+  @extend .modal-box;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+// Override Material-UI modal z-index
+.css-79ws1d-MuiModal-root,
+.css-8ndowl,
+.MuiModal-root {
+  z-index: 99999 !important;
+}
+
+// Responsive
+@media (max-width: 500px) {
+  .modal-box {
+    min-width: 90vw;
+    max-width: 90vw;
+  }
+}

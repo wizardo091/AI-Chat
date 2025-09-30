@@ -1,0 +1,176 @@
+@use "../../../variables.scss" as *;
+* {
+  box-sizing: border-box;
+}
+
+.prettyHtml {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  align-items: flex-start;
+  // overflow: auto;
+  width: 401px;
+
+  u,
+  ul {
+    list-style-type: none; /* No bullets */
+    background-color: #fff; /* Neutral background */
+    border-radius: 4px;
+    box-shadow: none; /* No shadow for a more integrated look */
+
+    li {
+      position: relative; /* Make the li relative for absolute positioning of pseudo-elements */
+      padding: 6px 12px; /* Reduced padding */
+      text-align: left; /* Left-align text for better readability */
+      background-color: transparent; /* No background color */
+      border-bottom: 1px solid #ddd; /* Lighter border color */
+      color: black;
+
+      &:before {
+        content: "•"; /* The dot */
+        position: absolute; /* Absolutely position the dot */
+        left: 0; /* Align it to the left */
+        top: 50%; /* Center it vertically */
+        transform: translateY(-50%); /* Fine-tune vertical centering */
+      }
+
+      &:hover {
+        background-color: #f1f1f1; /* Light hover effect */
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+/**
+ * prism.js tomorrow night eighties for JavaScript, CoffeeScript, CSS and HTML
+ * Based on https://github.com/chriskempson/tomorrow-theme
+ * @author Rose Pritchard
+ */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #ccc;
+  background: none;
+  font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.5;
+
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+  padding: 1em;
+  margin: 0.5em 0;
+  overflow: auto;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #2d2d2d;
+}
+
+pre > div > pre {
+  background: #2d2d2d !important;
+  padding: 1em !important;
+  border-radius: 12px !important;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em;
+  border-radius: 0.3em;
+  white-space: normal;
+}
+
+.token.comment,
+.token.block-comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #999;
+}
+
+.token.punctuation {
+  color: #ccc;
+}
+
+.token.tag,
+.token.attr-name,
+.token.namespace,
+.token.deleted {
+  color: #e2777a;
+}
+
+.token.function-name {
+  color: #6196cc;
+}
+
+.token.boolean,
+.token.number,
+.token.function {
+  color: #f08d49;
+}
+
+.token.property,
+.token.class-name,
+.token.constant,
+.token.symbol {
+  color: #f8c555;
+}
+
+.token.selector,
+.token.important,
+.token.atrule,
+.token.keyword,
+.token.builtin {
+  color: #cc99cd;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.variable {
+  color: #7ec699;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  color: #67cdcc;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+.token.inserted {
+  color: green;
+}

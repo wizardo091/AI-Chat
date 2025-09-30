@@ -1,0 +1,112 @@
+@use "../../../../../variables" as *;
+
+.userContainer,
+.userContainer_fullPage {
+  background-color: var(--messageUserBg);
+  padding: $spacing-xl;
+  margin: 0;
+  border: none;
+
+  .messageContent {
+    display: flex;
+    gap: 0;
+    align-items: flex-start;
+    max-width: 100%;
+
+    .messageText {
+      flex: 1;
+      color: var(--messageUserText);
+      font-size: $fontSizeBase;
+      line-height: 1.6;
+      word-wrap: break-word;
+      min-width: 0;
+
+      p {
+        margin: 0;
+        color: var(--messageUserText);
+      }
+    }
+  }
+}
+
+.userContainer_fullPage {
+  padding: $spacing-xl 10% !important;
+
+  @media (max-width: 1024px) {
+    padding: $spacing-xl 10%;
+  }
+
+  @media (max-width: 768px) {
+    padding: $spacing-xl 10%;
+  }
+}
+
+.falseIcon {
+  width: 35px;
+  height: 40px;
+}
+
+.uploadInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: var(--backgroundTertiary);
+  border: 1px solid var(--borderPrimary);
+  border-radius: $borderRadiusSmall;
+
+  img {
+    width: 48px;
+    height: 50px;
+    border-radius: $borderRadiusSmall;
+    object-fit: cover;
+  }
+
+  div {
+    flex: 1;
+    min-width: 0;
+
+    .fileName {
+      font-size: $fontSizeBase;
+      font-weight: $fontWeightMedium;
+      color: var(--fontPrimaryColor);
+      padding: 0;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fileIcon {
+      font-size: $fontSizeSmall;
+      color: var(--fontSecondaryColor);
+      padding: 0;
+      margin: 0;
+      margin-top: $spacing-xs;
+    }
+  }
+}
+
+.spinnerOverlay {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translate(-20%, -50%);
+  z-index: 1;
+}
+
+.upload_spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--backgroundTertiary);
+  border-top-color: var(--primaryColor);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

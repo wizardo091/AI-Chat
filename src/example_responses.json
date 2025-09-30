@@ -1,0 +1,196 @@
+{
+    "example_responses": [
+      {
+        "type": "text",
+        "role": "user",
+        "content": "I'm planning a trip to New York and London next week. What's the weather like in both cities?",
+        "fileName": "image.jpg",
+        "data": null
+      },
+      {
+        "type": "file",
+        "role": "assistant",
+        "url": "https://as1.ftcdn.net/jpg/03/40/59/14/1000_F_340591403_1a5sd1hXg78FIq4n6oeoXZtHP9Mjucsm.jpg"
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "<thinking>I'll help you check the current weather conditions in both New York and London. Let me use the Weather Tool to get real-time data for both cities. I'll check New York in Fahrenheit since that's commonly used in the US, and London in Celsius as that's the standard there. This will give us accurate information to help you pack appropriately for your trip next week.</thinking>"
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Weather Tool",
+          "arguments": "location=New York&units=fahrenheit",
+          "result": "Temperature: 72°F, Conditions: Sunny, Humidity: 45%",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Weather Tool",
+          "arguments": "location=London&units=celsius",
+          "result": "Temperature: 18°C, Conditions: Rainy, Humidity: 80%",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "New York is currently sunny and warm at 72°F with moderate humidity (45%). You might want to pack sunglasses and light clothing!\n\nLondon, on the other hand, is rainy and cooler at 18°C with high humidity (80%). I'd recommend bringing an umbrella and a light jacket for your time there.",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Calculator",
+          "arguments": "expression=234*456",
+          "result": "106,704",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "I've calculated 234 × 456 = 106,704 for your budget.\n\nLet me translate 'budget planning' to Spanish for your colleague.",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Text Translator",
+          "arguments": "text=budget planning&from=en&to=es",
+          "result": "planificación presupuestaria",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "'Budget planning' in Spanish is 'planificación presupuestaria'.",
+        "data": null
+      },
+      {
+        "type": "text",
+        "role": "user",
+        "content": "Thanks! How's Apple's stock doing today? I'm considering investing.",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "content": null,
+        "data": {
+          "tool_name": "Stock Price",
+          "arguments": "symbol=AAPL",
+          "result": null,
+          "status": "processing"
+        }
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Stock Price",
+          "arguments": "symbol=AAPL",
+          "result": "Current Price: $150.25, Change: +2.5%",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "Apple's stock (AAPL) is performing well today, currently trading at $150.25 with a gain of 2.5%. This positive movement might be worth considering for your investment plans, though I recommend doing additional research before making investment decisions.",
+        "data": null
+      },
+      {
+        "type": "text",
+        "role": "user",
+        "content": "Calculate 234 times 456",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Calculator",
+          "arguments": "expression=234*456",
+          "result": "106,704",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "The result of 234 × 456 is 106,704",
+        "data": null
+      },
+      {
+        "type": "text",
+        "role": "user",
+        "content": "Send an email to user@example.com",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "content": null,
+        "data": {
+          "tool_name": "Email Sender",
+          "arguments": "to=user@example.com&subject=Test",
+          "result": null,
+          "status": "processing"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "I'm working on sending the email...",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Email Sender",
+          "arguments": "to=user@example.com&subject=Test",
+          "result": "Email queued for delivery",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "The email has been successfully queued for delivery to user@example.com",
+        "data": null
+      },
+      {
+        "type": "text",
+        "role": "user",
+        "content": "Analyze this image: /path/to/image.jpg",
+        "data": null
+      },
+      {
+        "type": "tool_call",
+        "role": "assistant",
+        "data": {
+          "tool_name": "Image Analyzer",
+          "arguments": "image_path=/path/to/image.jpg",
+          "result": "Error: File not found at specified path",
+          "status": "completed"
+        }
+      },
+      {
+        "type": "text",
+        "role": "assistant",
+        "content": "I apologize, but I couldn't analyze the image because the file was not found at the specified path.",
+        "data": null
+      }
+    ]
+  }
+  
