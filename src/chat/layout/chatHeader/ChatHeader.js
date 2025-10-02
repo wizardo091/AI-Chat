@@ -57,12 +57,13 @@ const ChatHeader = ({ handleMinimize, handleClose }) => {
       <div
         className={`logo-avatar ${isConnected ? "connected" : "disconnected"}`}
         style={{ display: isExtension && isMin ? "none" : "flex" }}
+        title={isConnected ? "Connected" : "Disconnected"}
       >
-        <img src={logoAvatar} alt="Autoppia Logo" className="avatar-image" />
         <div className="status-border"></div>
+        <img src={logoAvatar} alt="Autoppia Logo" className="avatar-image" />
       </div>
 
-      <h2 className="title contrast-text">Playground</h2>
+      <h2 className="title">Playground</h2>
     </div>
   );
 
