@@ -15,31 +15,19 @@ import "./ChatHeader.scss";
 
 const ChatHeader = ({ handleMinimize, handleClose }) => {
   const dispatch = useDispatch();
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme === "dark";
-  });
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isMin, setIsMin] = useState(false);
   const isConnected = useSelector((state) => state.chatSessions.isConnect);
+  // const isExtension = process.env.REACT_APP_MODE === "extension";
   const isExtension = useSelector((state) => state.user.mode) === "extension";
 
-  useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-  }, [isDarkMode]);
-
   const toggleTheme = () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    localStorage.setItem("theme", newTheme ? "dark" : "light");
-    if (newTheme) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
+    if (isDarkMode) {
       document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
     }
+    setIsDarkMode(!isDarkMode);
   };
 
   const handleMin = () => {
@@ -63,10 +51,10 @@ const ChatHeader = ({ handleMinimize, handleClose }) => {
         style={{ display: isExtension && isMin ? "none" : "flex" }}
       >
         <img src={logoAvatar} alt="Autoppia Logo" className="avatar-image" />
-        <div className="status-indicator"></div>
+        <div className="status-border"></div>
       </div>
 
-      <h2 className="title">Playground</h2>
+      <h2 className="title contrast-text">Playground</h2>
     </div>
   );
 
@@ -92,7 +80,7 @@ const ChatHeader = ({ handleMinimize, handleClose }) => {
                 transform: "translate(-50%, -50%)",
                 transition: "left 0.3s ease-in-out",
                 borderRadius: "50%",
-                color: "black",
+                color: "#ffffff",
               }}
             />
           </span>

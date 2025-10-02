@@ -1,6 +1,10 @@
 import React, { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMultiply, faUserFriends, faCheck } from "@fortawesome/free-solid-svg-icons";
+import {
+  faMultiply,
+  faUserFriends,
+  faCheck,
+} from "@fortawesome/free-solid-svg-icons";
 import "./BrowseModal.scss";
 
 const BrowseModal = ({
@@ -13,33 +17,33 @@ const BrowseModal = ({
   changeWorker,
   selectTeam,
   iconLogo,
-  workerIdFromUrl
+  workerIdFromUrl,
 }) => {
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [open]);
 
   useEffect(() => {
     const handleEscape = (e) => {
-      if (e.key === 'Escape' && open) {
+      if (e.key === "Escape" && open) {
         onClose();
       }
     };
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
   }, [open, onClose]);
 
   if (!open) return null;
 
   const handleBackdropClick = (e) => {
-    if (e.target.classList.contains('browseModal')) {
+    if (e.target.classList.contains("browseModal")) {
       onClose();
     }
   };
@@ -58,37 +62,44 @@ const BrowseModal = ({
         <div className="browseModalBody">
           {/* Workers Section */}
           <div className="modalSection">
-            <h3 className="modalSectionTitle">Workers</h3>
+            {workers.length > 0 && (
+              <h3 className="modalSectionTitle">Workers</h3>
+            )}
             <div className="workersGrid">
-              {workers?.filter(worker => worker.name !== "Manager Worker").map((worker) => (
-                <div
-                  key={worker.id}
-                  className={`workerCard ${currentWorker === worker.id ? 'selected' : ''} ${workerIdFromUrl === worker.id ? 'url-selected' : ''}`}
-                  onClick={() => {
-                    changeWorker(worker.id);
-                    onClose();
-                  }}
-                >
-                  <div className="workerCardIcon">
-                    <img
-                      src={worker.avatar || iconLogo}
-                      alt={worker.name}
-                      className="workerCardAvatar"
-                    />
-                    {currentWorker === worker.id && (
-                      <div className="selectedBadge">
-                        <FontAwesomeIcon icon={faCheck} />
-                      </div>
-                    )}
+              {workers
+                ?.filter((worker) => worker.name !== "Manager Worker")
+                .map((worker) => (
+                  <div
+                    key={worker.id}
+                    className={`workerCard ${
+                      currentWorker === worker.id ? "selected" : ""
+                    } ${workerIdFromUrl === worker.id ? "url-selected" : ""}`}
+                    onClick={() => {
+                      changeWorker(worker.id);
+                      onClose();
+                    }}
+                  >
+                    <div className="workerCardIcon">
+                      <img
+                        src={worker.avatar || iconLogo}
+                        alt={worker.name}
+                        className="workerCardAvatar"
+                      />
+                      {currentWorker === worker.id && (
+                        <div className="selectedBadge">
+                          <FontAwesomeIcon icon={faCheck} />
+                        </div>
+                      )}
+                    </div>
+                    <div className="workerCardContent">
+                      <h3 className="workerCardName">{worker.name}</h3>
+                      <p className="workerCardDescription">
+                        {worker.description ||
+                          "AI assistant ready to help with various tasks"}
+                      </p>
+                    </div>
                   </div>
-                  <div className="workerCardContent">
-                    <h3 className="workerCardName">{worker.name}</h3>
-                    <p className="workerCardDescription">
-                      {worker.description || "AI assistant ready to help with various tasks"}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
 
@@ -97,12 +108,14 @@ const BrowseModal = ({
 
           {/* Teams Section */}
           <div className="modalSection">
-            <h3 className="modalSectionTitle">Teams</h3>
+            {teams.length > 0 && <h3 className="modalSectionTitle">Teams</h3>}
             <div className="teamsGrid">
               {teams?.map((team) => (
                 <div
                   key={team.id}
-                  className={`teamCard ${currentTeam === team.id ? 'selected' : ''}`}
+                  className={`teamCard ${
+                    currentTeam === team.id ? "selected" : ""
+                  }`}
                   onClick={() => {
                     selectTeam(team.id);
                     onClose();
@@ -130,7 +143,10 @@ const BrowseModal = ({
 
           {/* Mutual Exclusivity Notice */}
           <div className="mutualExclusivityNotice">
-            <p>Note: You can only select either one worker OR one team at a time. When a team is selected, the Manager Worker is automatically used.</p>
+            <p>
+              Note: You can only select either one worker OR one team at a time.
+              When a team is selected, the Manager Worker is automatically used.
+            </p>
           </div>
         </div>
       </div>

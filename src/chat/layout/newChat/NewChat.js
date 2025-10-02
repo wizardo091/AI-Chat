@@ -8,7 +8,7 @@ import { INITIALSESSION } from "../../../slices/chatSessions";
 const NewChat = ({ handleSideBar }) => {
   const dispatch = useDispatch();
   const chatSession = useSelector((state) => state.chatSessions.selectSession);
-  const maxLength = 27;
+  const maxLength = 25;
   const truncatedTitle = chatSession?.name.length > maxLength ? chatSession?.name.substring(0, maxLength) + '...' : chatSession?.name;
 
   const creatNewChat = () => {

@@ -21,8 +21,8 @@ const ChatSession = ({
   const [title, setTitle] = useState(session.name);
 
   const isExtension = useSelector((state) => state.user.mode) === "extension";
-  const maxLength1 = isExtension ? 35 : 37;
-  const maxLength2 = isExtension ? 30 : 32;
+  const maxLength1 = 25;
+  const maxLength2 = 25;
   const maxLength = selectItem ? maxLength2 : maxLength1;
   const [edit, setEdit] = useState(false);
 

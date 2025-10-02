@@ -83,6 +83,27 @@
   }
 }
 
+.upload-icon {
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all $transition-fast;
+  color: var(--fontSecondaryColor);
+  opacity: 0.7;
+  
+  &:hover {
+    background: var(--primaryColor);
+    color: #ffffff;
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(255, 107, 0, 0.3);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
 .messageContainer {
   width: auto;
   text-align: left;

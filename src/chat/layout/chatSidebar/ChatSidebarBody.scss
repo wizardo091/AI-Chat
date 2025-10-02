@@ -62,7 +62,7 @@
       padding: 10px 16px;
       background: var(--backgroundSecondary);
       border: 1px solid var(--borderPrimary);
-      border-radius: 16px;
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       color: var(--fontPrimaryColor);
@@ -117,21 +117,25 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
-      background: var(--primaryColor);
-      border: 1px solid var(--primaryColor);
-      border-radius: 16px;
+      padding: 12px 12px;
+      background: var(--backgroundSecondary);
+      border: 1px solid var(--borderPrimary);
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      color: var(--fontColorWhite);
+      color: var(--fontPrimaryColor);
       font-weight: $fontWeightSemiBold;
       font-size: 13px;
       
+      svg {
+        color: var(--fontPrimaryColor);
+      }
+      
       &:hover {
-        background: var(--primaryHover);
-        border-color: var(--primaryHover);
+        background: var(--backgroundHover);
+        border-color: var(--borderSecondary);
         transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+        box-shadow: $shadow-sm;
       }
       
       &:active {
