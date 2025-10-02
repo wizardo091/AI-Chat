@@ -44,15 +44,14 @@
   gap: $spacing-md;
   max-width: 100%;
 
-  .messageIcon {
-    width: 32px;
-    height: 32px;
+  .messageIconTTT {
+    width: 35px;
+    height: 35px;
     border-radius: 50%;
     flex-shrink: 0;
     object-fit: cover;
-    box-shadow: $shadow-sm;
     background-color: var(--backgroundSecondary);
-    padding: 4px;
+    padding: 2px;
   }
 
   p {

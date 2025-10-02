@@ -16,7 +16,11 @@ import UserModal from "../../components/UserModal";
 import WorkerModal from "../../components/WorkerModal";
 import ChatSessionModal from "../../components/ChatSessionModal";
 import BrowseModal from "../../../components/BrowseModal";
-import { HANDLEBROWSEMODAL, TOGGLEPINNEDWORKER, TOGGLEPINNEDTEAM } from "../../../slices/user";
+import {
+  HANDLEBROWSEMODAL,
+  TOGGLEPINNEDWORKER,
+  TOGGLEPINNEDTEAM,
+} from "../../../slices/user";
 import { SETTEAM, SETMANAGERWORKER, SETWORKER } from "../../../slices/worker";
 
 import ChatSidebarBody from "../chatSidebar/ChatSidebarBody";
@@ -43,29 +47,31 @@ const ChatMessagesArea = ({ workerIdFromUrl }) => {
   const changeWorker = (id) => {
     // Use SETWORKER to ensure mutual exclusivity with team selection
     dispatch(SETWORKER(id));
-    
+
     // Automatically pin the selected worker if not already pinned
     if (!pinnedWorkers.includes(id)) {
       dispatch(TOGGLEPINNEDWORKER(id));
     }
-    
+
     // Add logic here to handle worker selection (e.g., createSession if needed)
   };
 
   const selectTeam = (teamId) => {
     dispatch(SETTEAM(teamId));
-    
+
     // Find the manager worker from the workers list and set it as currentWorker
-    const managerWorker = workers?.find(worker => worker.name === "Manager Worker");
+    const managerWorker = workers?.find(
+      (worker) => worker.name === "Manager Worker"
+    );
     if (managerWorker) {
       dispatch(SETMANAGERWORKER(managerWorker.id));
     }
-    
+
     // Automatically pin the selected team if not already pinned
     if (!pinnedTeams.includes(teamId)) {
       dispatch(TOGGLEPINNEDTEAM(teamId));
     }
-    
+
     // Add logic here to handle team selection (e.g., filter workers by team)
   };
 
@@ -108,7 +114,10 @@ const ChatMessagesArea = ({ workerIdFromUrl }) => {
           ) {
             tempText += message.content;
             if (tempText !== message.content) {
-              acc[acc.length - 1] = { ...acc[acc.length - 1], content: tempText };
+              acc[acc.length - 1] = {
+                ...acc[acc.length - 1],
+                content: tempText,
+              };
               return acc;
             }
           }
@@ -120,13 +129,13 @@ const ChatMessagesArea = ({ workerIdFromUrl }) => {
           if (
             nextMessage &&
             ["tool_call", "upload"].includes(nextMessage.type) &&
-            nextMessage.type === message.type 
+            nextMessage.type === message.type
           ) {
             // Continue to the next iteration without adding the current message
             return acc;
           }
-          
-          acc.push(message)          
+
+          acc.push(message);
 
           // if (
           //   ["task", "upload"].includes(message.type) &&
@@ -158,10 +167,14 @@ const ChatMessagesArea = ({ workerIdFromUrl }) => {
   useEffect(() => {
     if (workerIdFromUrl && workers && workers.length > 0) {
       // Check if the worker ID from URL exists in the workers list
-      const workerExists = workers.find(worker => worker.id === workerIdFromUrl);
+      const workerExists = workers.find(
+        (worker) => worker.id === workerIdFromUrl
+      );
       if (workerExists && currentWorker !== workerIdFromUrl) {
         // Only change if the worker is different from current selection
-        console.log(`🚀 Auto-selecting worker ${workerIdFromUrl} from URL parameter in ChatMessagesArea`);
+        console.log(
+          `🚀 Auto-selecting worker ${workerIdFromUrl} from URL parameter in ChatMessagesArea`
+        );
         changeWorker(workerIdFromUrl);
       }
     }
@@ -199,7 +212,7 @@ const ChatMessagesArea = ({ workerIdFromUrl }) => {
               id="loading"
             >
               <div className="messageContent">
-                <img src={logoIcon} alt="Logo" className="messageIcon" />
+                <img src={logoIcon} alt="Logo" className="messageIconTTT" />
                 <div className="loading-indicator">
                   <div className="loading-dot dot1"></div>
                   <div className="loading-dot dot2"></div>
