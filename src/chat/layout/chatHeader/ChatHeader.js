@@ -15,19 +15,27 @@ import "./ChatHeader.scss";
 
 const ChatHeader = ({ handleMinimize, handleClose }) => {
   const dispatch = useDispatch();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "dark";
+  });
   const [isMin, setIsMin] = useState(false);
   const isConnected = useSelector((state) => state.chatSessions.isConnect);
   // const isExtension = process.env.REACT_APP_MODE === "extension";
   const isExtension = useSelector((state) => state.user.mode) === "extension";
 
-  const toggleTheme = () => {
+  useEffect(() => {
     if (isDarkMode) {
-      document.documentElement.removeAttribute("data-theme");
-    } else {
       document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
     }
-    setIsDarkMode(!isDarkMode);
+  }, [isDarkMode]);
+
+  const toggleTheme = () => {
+    const newTheme = !isDarkMode;
+    setIsDarkMode(newTheme);
+    localStorage.setItem("theme", newTheme ? "dark" : "light");
   };
 
   const handleMin = () => {
