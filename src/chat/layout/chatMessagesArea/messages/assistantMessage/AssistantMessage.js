@@ -20,7 +20,11 @@ const File = ({ file }) => {
 
   return (
     <div className="downloadInfo" style={{ display: "flex", marginTop: "5px" }}>
-      <img src={file.url} alt="" style={{ aspectRatio: "auto", width: "100%" }} />
+      <img
+        src={file.url}
+        alt=""
+        style={{ aspectRatio: "auto", width: "100%" }}
+      />
       <div>
         <a href={file.url} download={file.name} className="fileName">
           <FontAwesomeIcon icon={faDownload} className="downloadIcon" />
@@ -48,7 +52,7 @@ const Assistant = ({ message }) => {
       text: message.data.status === "processing" ? null : message.data.result,
       arguments: message.data.arguments,
       status: message.data.status,
-      content: message.content 
+      content: message.content,
     };
     return <Expandible message={toolCallMessage}></Expandible>;
   } else if (message.type === "task_list") {
@@ -74,8 +78,11 @@ const AssistantMessage = React.memo(({ message }) => {
           : "messageContainer assistantContainer_fullPage"
       }
     >
-      <div className="messageContent" style={{alignItems: message.type === "task" ? 'center' : null}}>
-        <img src={iconLogo} alt="Assistant" className="messageIcon" />
+      <div
+        className="messageContent"
+        style={{ alignItems: message.type === "task" ? "center" : null }}
+      >
+        <img src={iconLogo} alt="Assistant" className="messageIconSelf" />
 
         <div
           className="messageText"

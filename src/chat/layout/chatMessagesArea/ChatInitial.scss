@@ -20,7 +20,6 @@
       width: 64px !important;
       height: 64px;
       border-radius: 16px;
-      box-shadow: $shadow-lg;
       animation: logoFloat 3s ease-in-out infinite;
     }
 
@@ -39,7 +38,6 @@
     display: flex;
     flex-direction: column;
     gap: $spacing-lg;
-
     .chatExampleCard,
     .chatExampleCard_fullPage {
       display: grid;
@@ -103,12 +101,12 @@
         }
 
         .first {
+          text-align: center;
           font-size: $fontSizeMedium;
           font-weight: $fontWeightSemiBold;
           color: var(--fontPrimaryColor);
           margin: 0 0 $spacing-xs 0;
           padding: 0;
-          text-align: left;
           transition: color $transition-fast;
           position: relative;
           z-index: 1;
@@ -119,7 +117,7 @@
           color: var(--fontSecondaryColor);
           margin: 0;
           padding: 0;
-          text-align: left;
+          text-align: center;
           line-height: 1.4;
           position: relative;
           z-index: 1;
