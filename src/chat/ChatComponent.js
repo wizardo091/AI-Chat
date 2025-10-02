@@ -67,14 +67,18 @@ const ChatComponent = ({ workerIdFromUrl }) => {
       setIsSmallScreen(window.innerWidth <= 1024);
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
     <>
       {isExtension || isSmallScreen ? (
-        <DraggableChatComponent isMin={isMin} isAppClosed={isAppClosed} extension={isExtension}>
+        <DraggableChatComponent
+          isMin={isMin}
+          isAppClosed={isAppClosed}
+          extension={isExtension}
+        >
           {!isMin && toggleSidebar && (
             <div ref={toggleSidebarRef}>
               <ChatSidebar
@@ -84,7 +88,11 @@ const ChatComponent = ({ workerIdFromUrl }) => {
               />
             </div>
           )}
-          <div className={isMin ? "chatMin" : isExtension ? "chat" : "chat_fullPage"}>
+          <div
+            className={
+              isMin ? "chatMin" : isExtension ? "chat" : "chat_fullPage"
+            }
+          >
             <ChatHeader
               handleMinimize={handleMinimize}
               handleClose={handleClose}
@@ -127,31 +135,31 @@ const ChatComponent = ({ workerIdFromUrl }) => {
                 }}
               ></div>
             )}
-            {!toggleSidebar && <ChatSidebar workerIdFromUrl={workerIdFromUrl} />}
+            {!toggleSidebar && (
+              <ChatSidebar workerIdFromUrl={workerIdFromUrl} />
+            )}
             <div
               className="chat_fullPage"
               style={{ padding: toggleSidebar ? "0" : "0 0 0 300px" }}
             >
               {isExtension && (
-                <div className="chatGoSmall">
+                <div className="chatGoSmall" onClick={goSmall}>
                   <FontAwesomeIcon
                     icon={faMinimize}
                     id="faMultiply"
                     alt="faMultiply"
                     style={{ height: "20px", width: "20px" }}
-                    onClick={goSmall}
                     className="closeSidebar"
                   />
                 </div>
               )}
               {!toggleSidebar ? (
-                <div className="chatSidebarClose">
+                <div className="chatSidebarClose" onClick={handleSideBar}>
                   <FontAwesomeIcon
                     icon={faChevronLeft}
                     id="faMultiply"
                     alt="faMultiply"
                     style={{ height: "15px", width: "15px" }}
-                    onClick={handleSideBar}
                     className="closeSidebar"
                   />
                 </div>
