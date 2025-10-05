@@ -54,7 +54,6 @@ const getNewAccessToken = async (refreshToken) => {
 const getAccessToken = async (baseURL) => {
   let accessToken = Cookies.get("access_token");
   let refreshToken = Cookies.get("refresh_token");
-  return "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5NzQ5MjIyLCJpYXQiOjE3NTk2NjI4MjIsImp0aSI6IjIwZTMxNTEzZjZmYzQ2NzNhMGQ0ZjliODJjZWNiYTE0IiwidXNlcklkIjoxLCJlbWFpbCI6InRlc3RAYXV0b3BwaWEuY29tIn0.M8n7j_YpVL2SQTx9VzyoNXQrdPZaoxqETzNbU4ZVtVk";
   let newAccessToken = accessToken;
 
   if (!newAccessToken) {
